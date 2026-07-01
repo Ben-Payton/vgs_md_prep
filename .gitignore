@@ -11,4 +11,4 @@ wheels/
 
 # files generated from tests
 
-*/generated/*
+*/*/generated/*
