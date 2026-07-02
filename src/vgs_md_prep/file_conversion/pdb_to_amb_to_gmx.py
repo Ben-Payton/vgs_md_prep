@@ -49,6 +49,7 @@ def get_file_details(pdb_file_path: Path):
 
 
 def prep_open_shell_forcefield():
+    raise NotImplementedError
     pass
 
 
@@ -60,11 +61,11 @@ def prep_standard_forcefield(
 ):
     residue_information = get_file_details(residue_pdb_path)
     mol2_path = output_path / f"{residue_information['resName']}.mol2"
-    with open(residue_pdb_path,"r") as pdb_file:
-        mol_creator  = pybel.readstring("pdb",pdb_file.read())
+    with open(residue_pdb_path, "r") as pdb_file:
+        mol_creator = pybel.readstring("pdb", pdb_file.read())
     if not output_path.is_dir():
         output_path.mkdir(parents=True)
-    mol_creator.write("mol2",str(mol2_path),overwrite=True)
+    mol_creator.write("mol2", str(mol2_path), overwrite=True)
 
     # Use obabel to get mol2 file
     if charge_method != "resp":
@@ -91,6 +92,7 @@ def prep_standard_forcefield(
         # use antechamber
         return mol2_path
     elif charge_method == "resp":
+        raise NotImplementedError
         # use orca and antechamber
         pass
     pass
@@ -136,11 +138,17 @@ def create_amber_topology(tleap_input_path: Path, remove_input: bool = True):
     os.chdir(current_dir)
     if remove_input:
         os.remove(tleap_input_path)
+    return_path = str(tleap_input_path)[:-1*len(str(tleap_input_path.suffix))]
+    return Path(str(return_path)+".prmtop"),Path(str(return_path)+".inpcrd")
 
 
 # convert amber to gromacs
 #   Need acpype
 
-# save gromacs topology
+def convert_amber_to_gromacs(prmtop_path, inpcrd_path,residue_name):
+    current_dir = Path(os.getcwd())
+    os.chdir(prmtop_path.parent)
+    subprocess.run(["acpype", "-p", f"{prmtop_path}","-x", f"{inpcrd_path}", "-b", f"{residue_name}"])
+    os.chdir(current_dir)
+    return prmtop_path / f"{residue_name}.amb2gmx" / f"{residue_name}_GMX.top"
 
-# clean up slop
