@@ -16,5 +16,7 @@ def test_xyz_to_pdb():
         tleap_input = pdb_to_amb_to_gmx.create_leap_input(
             file_info["resName"], mol2_path.parent / f"{file_info['resName']}.inp"
         )
-        prmtop_path,inpcrd_path = pdb_to_amb_to_gmx.create_amber_topology(tleap_input)
-        pdb_to_amb_to_gmx.convert_amber_to_gromacs(prmtop_path,inpcrd_path,str(prmtop_path.stem))
+        prmtop_path, inpcrd_path = pdb_to_amb_to_gmx.create_amber_topology(tleap_input)
+        pdb_to_amb_to_gmx.convert_amber_to_gromacs(
+            prmtop_path, inpcrd_path, str(prmtop_path.stem)
+        )
