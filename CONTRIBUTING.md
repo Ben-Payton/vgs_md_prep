@@ -3,7 +3,7 @@ To contribute, make a Pull Request describing what you changed, respond promptly
 # Development Process
 
 1. If you are a first time contributor:
-    -  Go to [vgs_md_prep](https://github.com/Ben-Payton/vgs_md_prep) and click the "fork" button to create a copy of the project.
+    -  Go to [vgs_md_prep](https://github.com/vyas-research-group/vgs_md_prep/) and click the "fork" button to create a copy of the project.
     - Clone the project to your local computer:
     ```
     git clone github.com/your-username/vgs_md_prep.git
