@@ -3,6 +3,7 @@ from pathlib import Path
 
 
 def test_xyz_to_pdb():
+    "testing xyz to pdb"
     base_path = Path(__file__).parent
     pdb_paths = xyz_to_pdb.convert_xyzs_to_pdbs(
         base_path / "xyzs" / "testing" / "*.xyz", base_path / "pdbs" / "generated"

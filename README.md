@@ -15,7 +15,7 @@ conda activate <your_env_name>
 
 Then install the package using pip
 ```bash
-pip install git+ssh://git@github.com:Ben-Payton/vgs_md_prep.git
+pip install git+ssh://git@github.com:vyas-research-group/vgs_md_prep.git
 ```
 
 ## Without Conda 

@@ -3,17 +3,22 @@ from pathlib import Path
 from glob import glob
 
 
-def convert_xyz_to_pdb(xyz_file_path: Path, output_dir: Path):
-    """converts a molecule file from the xyz format to the pdb format.
-    parameters
-    ----------
-    mol_file_path (Pathlike): Path to a xyz file for an individual file.
+def convert_xyz_to_pdb(xyz_file_path: Path, output_dir: Path) -> Path:
+    """Converts a molecule file from the xyz format to the pdb format.
 
-    output_dir (Pathlike): Path to directory where pdb file will be created
+    Args:
+        xyz_file_path (Path): Path to a xyz file for an individual file.
+        output_dir (Path): Path to directory where pdb file will be created.
 
-    returns
-    -------
-    (Path): path to the created pdb file."""
+    Raises:
+        TypeError: xyz_file_path cannot be parsed as a file Path.
+        TypeError: output_dir cannot be parsed as a file Path.
+        FileNotFoundError: xyz_file_path could not be found.
+        ValueError: output_dir is a file, not a folder.
+
+    Returns:
+        Path: Path to the created pdb file.
+    """
     if type(xyz_file_path) is not Path:
         try:
             xyz_file_path = Path(xyz_file_path)
@@ -27,7 +32,7 @@ def convert_xyz_to_pdb(xyz_file_path: Path, output_dir: Path):
             output_dir = Path(output_dir)
         except TypeError:
             raise TypeError(
-                f"xyz_file_path ({output_dir}) could not be parsed as file path."
+                f"output_dir ({output_dir}) could not be parsed as file path."
             )
 
     if not xyz_file_path.is_file():
@@ -47,17 +52,17 @@ def convert_xyz_to_pdb(xyz_file_path: Path, output_dir: Path):
 
 def convert_xyzs_to_pdbs(
     xyz_file_path_patterns: Path, output_dir: Path = Path("./pdb")
-):
-    """converts a set of files file from the xyz format to the pdb format.
-    parameters
-    ----------
-    mol_file_path (Pathlike): Path to a xyz file for an individual file.
+) -> list[Path]:
+    """Converts a set of files file from the xyz format to the pdb format.
+    parameters.
 
-    output_dir (Pathlike): Path to directory where pdb file will be created
+    Args:
+        xyz_file_path_patterns (Path): Path to a xyz file for an individual file.
+        output_dir (Path, optional): Path to directory where pdb file will be created. Defaults to Path("./pdb").
 
-    returns
-    -------
-    (list[Path]): list of paths to the created pdb files."""
+    Returns:
+        list[Path]: list of paths to the created pdb files.
+    """
     output_files = []
     for xyz_file in glob(str(xyz_file_path_patterns)):
         output_files.append(convert_xyz_to_pdb(xyz_file, output_dir))
