@@ -4,6 +4,7 @@ import os
 
 
 def test_conversions():
+    "test conversion from xyz to pdb"
     met_pdb = xyz_to_pdb.convert_xyz_to_pdb(
         Path(__file__).parent / "xyzs" / "testing" / "met_0_1.xyz",
         Path(__file__).parent / "pdbs" / "generated",
@@ -26,6 +27,7 @@ def test_conversions():
 
 
 def test_multi_conversion():
+    "test converting multiple xyzs to pdbs"
     pdb_file_paths = xyz_to_pdb.convert_xyzs_to_pdbs(
         Path(__file__).parent / "xyzs" / "testing" / "*.xyz",
         Path(__file__).parent / "pdbs" / "generated",

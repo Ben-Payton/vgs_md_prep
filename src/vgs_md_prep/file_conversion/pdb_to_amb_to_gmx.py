@@ -6,7 +6,7 @@ from openbabel import pybel
 # pull details from file name
 
 
-def get_file_details(pdb_file_path: Path):
+def get_file_details(pdb_file_path: Path) -> dict:
     """Gets the pdb files resname, charge, and multiplicity
 
     Scrapes the files format for the residue name, charge, and spin multiplicity.
@@ -14,17 +14,17 @@ def get_file_details(pdb_file_path: Path):
     i.e. res_-1_2 has the residue name res and charge of -1 and a spin multiplicity of 2.
 
     Args:
-        pdb_file_path: The path to the input pdb file.
-
-    Returns:
-        a dictionary with the key value pairs: resName, charge, and mult
+        pdb_file_path (Path): The path to the input pdb file.
 
     Raises:
         TypeError: if the pdb file can not be parsed as a Path object
-        ValueError: If the filepath does not have the pdb suffix,
-          the file name is formatted incorrectly,the charge can not
-            be parsed as an int or the multiplicity can not be parsed
-              as an int >=1.
+        ValueError: If the filepath does not have the pdb suffix
+        ValueError: the file name is formatted incorrectly
+        ValueError: the charge can not be parsed from the file name as an int
+        ValueError: multiplicity can not be parsed from the file name as an int >= 1
+
+    Returns:
+        dict: a dictionary with the key value pairs: resName, charge, and mult
     """
     if type(pdb_file_path) is not Path:
         try:
@@ -68,6 +68,11 @@ def get_file_details(pdb_file_path: Path):
 
 
 def prep_open_shell_forcefield():
+    """not yet implemented
+
+    Raises:
+        NotImplementedError: always
+    """
     raise NotImplementedError
     pass
 
@@ -78,7 +83,19 @@ def prep_open_shell_forcefield():
 def prep_standard_forcefield(
     residue_pdb_path: Path, output_path: Path, charge_method: str = "bcc"
 ):
-    """Prepares a standard forcefield using openbabel and antechamber."""
+    """Prepares a standard forcefield using openbabel and antechamber.
+
+    Args:
+        residue_pdb_path (Path): the path to the pdb file.
+        output_path (Path): the path to an output directory.
+        charge_method (str, optional): The antechamber charge method used. Defaults to "bcc".
+
+    Raises:
+        NotImplementedError: Have not implemeneted resp method for charge_method
+
+    Returns:
+        Path: The Path to the mol2 file
+    """
 
     residue_information = get_file_details(residue_pdb_path)
     mol2_path = output_path / f"{residue_information['resName']}.mol2"
@@ -118,7 +135,13 @@ def prep_standard_forcefield(
 
 
 # check ff params available
-def check_forcefield_parameters(mol2_file_path):
+def check_forcefield_parameters(mol2_file_path: Path):
+    """check the mol2 file using parmchk
+
+    Args:
+        mol2_file_path (Path): The Path to the mol file.
+    """
+
     current_dir = Path(os.getcwd())
     os.chdir(mol2_file_path.parent)
     subprocess.run(
@@ -139,6 +162,16 @@ def check_forcefield_parameters(mol2_file_path):
 # create leap input
 #   This may need to go into a file, if that is the case then have it return path to file
 def create_leap_input(resname: str, tleap_input_path: Path) -> Path:
+    """_summary_
+
+    Args:
+        resname (str): The name of the residue
+        tleap_input_path (Path): Path to the tleap input file
+
+    Returns:
+        Path: Path to the tleap input
+    """
+
     final_string = f"""source leaprc.gaff
     mods = loadAmberParams {resname}.frcmod
     mol = loadMol2 {resname}.mol2
@@ -150,7 +183,18 @@ def create_leap_input(resname: str, tleap_input_path: Path) -> Path:
 
 # create amber topology
 #   if I can get this to read in a string then do. More versatile may just be to take in an input, use it, then delete it.
-def create_amber_topology(tleap_input_path: Path, remove_input: bool = True):
+def create_amber_topology(
+    tleap_input_path: Path, remove_input: bool = True
+) -> tuple[Path, Path]:
+    """Creates amber topology files using tleap.
+
+    Args:
+        tleap_input_path (Path): The path to the tleap input file.
+        remove_input (bool, optional): Whether or not to delete the tleap input (good for debugging). Defaults to True.
+
+    Returns:
+        tuple[Path,Path]: The paths to the .prmtop and .inpcrd respectively
+    """
     current_dir = Path(os.getcwd())
     os.chdir(tleap_input_path.parent)
     subprocess.run(["tleap", "-s", "-f", str(tleap_input_path)])
@@ -165,7 +209,19 @@ def create_amber_topology(tleap_input_path: Path, remove_input: bool = True):
 #   Need acpype
 
 
-def convert_amber_to_gromacs(prmtop_path, inpcrd_path, residue_name):
+def convert_amber_to_gromacs(
+    prmtop_path: Path, inpcrd_path: Path, residue_name: str
+) -> Path:
+    """Creates a gromacs topology from amber topology files using acpype
+
+    Args:
+        prmtop_path (Path): The Path to the amber .prmtop file.
+        inpcrd_path (Path): The Path to the amber .inpcrd file.
+        residue_name (str): The 3 letter residue name.
+
+    Returns:
+        Path: The Path to the created .top file.
+    """
     current_dir = Path(os.getcwd())
     os.chdir(prmtop_path.parent)
     subprocess.run(
@@ -183,13 +239,28 @@ def convert_amber_to_gromacs(prmtop_path, inpcrd_path, residue_name):
     return prmtop_path / f"{residue_name}.amb2gmx" / f"{residue_name}_GMX.top"
 
 
-def pdb_to_amb_to_gmx(pdb_file_path):
+def pdb_to_amb_to_gmx(pdb_file_path: Path, remove_tleap_input=True) -> Path:
+    """Converts a pdb file to a gromacs topology
+
+    Args:
+        pdb_file_path (Path): Path to the pdb file for conversion.
+        remove_tleap_input (bool, optional): Whether or not to delete the tleap input (good for debugging).. Defaults to True.
+
+    Returns:
+        Path: _description_
+    """
     file_info = get_file_details(pdb_file_path)
     if file_info["mult"] > 1:
         prep_open_shell_forcefield()
     else:
         mol2_path = prep_standard_forcefield
-    check_forcefield_parameters
-    create_leap_input
-    convert_amber_to_gromacs
-    pass
+    check_forcefield_parameters(mol2_file_path=mol2_path)
+    tleap_input_path = f"{file_info['resName']}.inp"
+    create_leap_input(file_info["resName"], tleap_input_path)
+    prmtop_path, inpcrd_path = create_amber_topology(
+        tleap_input_path, remove_tleap_input
+    )
+    path_to_gmx_top = convert_amber_to_gromacs(
+        prmtop_path, inpcrd_path, file_info["resName"]
+    )
+    return path_to_gmx_top
