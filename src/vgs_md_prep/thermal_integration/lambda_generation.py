@@ -1,0 +1,28 @@
+
+def normalize_lambdas(lambdas:list[float]) -> list[float]:
+    """sorts and normalizes lambda steps so they are between 0 and 1.
+
+    Args:
+        lambdas (list[float]): A list of lambda steps.
+
+    Returns:
+        list[float]: the sorted and normalized list of lambda steps
+    """
+    b = min(lambdas)
+    lambdas = [i - b for i in lambdas]
+    m = max(lambdas)
+    lambdas = [i/m for i in lambdas]
+    return sorted(lambdas)
+
+
+def generate_linear_lambdas(num_lambdas:int) -> list[float]:
+    """Generates a list of lambda steps that are linearly spaced from 0 to 1.
+
+    Args:
+        num_lambdas (int): The number of steps going from 0 to 1
+
+    Returns:
+        list[float]: The list of linearly spaced, normalized lambda steps
+    """
+    lambdas = [i for i in range(num_lambdas)]
+    return normalize_lambdas(lambdas)
