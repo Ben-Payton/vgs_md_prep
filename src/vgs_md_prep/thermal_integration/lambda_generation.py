@@ -45,7 +45,8 @@ def merge_lambdas(
     # list_2 = [0,.25,.75,1]
     # returned_list1 = [0, .5 , 1 ,   1 ,   1 , 1]
     # returned_list2 = [0,  0 , 0 , .25 , .75 , 1]
-    #                           ^
+    #                           A
+    #                           |
     #            This loverlap needs to only happen once.
     merged_length = len(first_lambdas) + len(second_lambdas) - 1
 
