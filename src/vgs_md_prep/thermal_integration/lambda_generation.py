@@ -58,3 +58,15 @@ def merge_lambdas(
         merged_second[index + len(first_lambdas) - 1] = value
 
     return (merged_first, merged_second)
+
+
+def lambdas_to_string(lambda_steps: list[float]) -> str:
+    """Returns lambda_steps as a string.
+
+    Args:
+        lambda_steps (list[float]): The list of lambda_steps.
+
+    Returns:
+        str: the space seperated lambda steps.
+    """
+    return " ".join([f"{i:.3f}" for i in lambda_steps])
