@@ -26,3 +26,15 @@ def generate_linear_lambdas(num_lambdas:int) -> list[float]:
     """
     lambdas = [i for i in range(num_lambdas)]
     return normalize_lambdas(lambdas)
+
+def merge_lambdas(first_lambdas:list[float],second_lambdas:list[float]) -> tuple[list[float],list[float]]:
+    """Merges two sets of lambda steps so the first happens first and the second happens second
+
+    Args:
+        first_lambdas (list[float]): The first set of lambda steps
+        second_lambdas (list[float]): The second set of lambda steps
+
+    Returns:
+        tuple[list[float],list[float]]: A tuple of lambda steps where the first item corresonds to the first lambda steps input and the second corresponds to a second set of lambda steps input.
+    """
+    pass

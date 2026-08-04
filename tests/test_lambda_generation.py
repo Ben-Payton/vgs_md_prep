@@ -1,4 +1,4 @@
-from vgs_md_prep.thermal_integration.lambda_generation import normalize_lambdas, generate_linear_lambdas
+from vgs_md_prep.thermal_integration.lambda_generation import normalize_lambdas, generate_linear_lambdas, merge_lambdas
 
 def test_lambda_normalization():
     "Tests that lambda normalization works"
@@ -11,3 +11,11 @@ def test_linear_lambda_generation():
     assert [0,.5,1] == generate_linear_lambdas(3)
     assert [0,.25,.5,.75,1] == generate_linear_lambdas(5)
 
+
+def test_merge_lambdas():
+    "Tests that lambdas get merged correctly"
+    initial_lambdas_one = [0,.25,.5,.75,1]
+    initial_lambdas_two = [0,.33,.66,1]
+    resulting_lambdas_one = [0,.25,.5,.75,1,  1,  1,1] 
+    resulting_lambdas_two = [0,  0, 0,  0,0,.33,.66,1]
+    assert (resulting_lambdas_one,resulting_lambdas_two) == merge_lambdas(initial_lambdas_one,initial_lambdas_two)
