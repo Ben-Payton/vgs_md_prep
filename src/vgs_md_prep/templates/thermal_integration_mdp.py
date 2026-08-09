@@ -6,8 +6,8 @@ step_1_min_mdp = """; VARIOUS PREPROCESSING OPTIONS
 integrator               = steep
 ; Start time and timestep in ps
 tinit                    = 0
-dt                       = {step_size}
-nsteps                   = {num_steps} 
+dt                       = {mdp_settings.step_size}
+nsteps                   = {mdp_settings.num_steps} 
 ; mode for center of mass motion removal
 comm-mode                = Linear
 ; number of steps for center of mass motion removal
@@ -114,11 +114,11 @@ morse                    = no
 
 ; FREE ENERGY CONTROL
 free-energy              = yes
-init_lambda_state        = {lambda_state}
-fep_lambdas              = {fep_lambdas}
-vdw_lambdas              = {vdw_lambdas}
-coul-lambdas             = {coul_lambdas}
-couple-moltype           = {target_molecule}
+init_lambda_state        = {mdp_settings.lambda_state}
+fep_lambdas              = {mdp_settings.fep_lambdas}
+vdw_lambdas              = {mdp_settings.vdw_lambdas}
+coul-lambdas             = {mdp_settings.coulomb_lambdas}
+couple-moltype           = {mdp_settings.target_molecule}
 couple-lambda0           = vdw-q
 couple-lambda1           = none
 couple-intramol          = no
@@ -137,8 +137,8 @@ step_2_nvt_mdp = """; VARIOUS PREPROCESSING OPTIONS
 integrator               = sd
 ; Start time and timestep in ps
 tinit                    = 0
-dt                       = {step_size}
-nsteps                   = {num_steps} 
+dt                       = {mdp_settings.step_size}
+nsteps                   = {mdp_settings.num_steps} 
 ; mode for center of mass motion removal
 comm-mode                = Linear
 ; number of steps for center of mass motion removal
@@ -245,11 +245,11 @@ morse                    = no
 
 ; FREE ENERGY CONTROL
 free-energy              = yes
-init_lambda_state        = {lambda_state}
-fep_lambdas              = {fep_lambdas}
-vdw_lambdas              = {vdw_lambdas}
-coul-lambdas             = {coul_lambdas}
-couple-moltype           = {target_molecule}
+init_lambda_state        = {mdp_settings.lambda_state}
+fep_lambdas              = {mdp_settings.fep_lambdas}
+vdw_lambdas              = {mdp_settings.vdw_lambdas}
+coul-lambdas             = {mdp_settings.coulomb_lambdas}
+couple-moltype           = {mdp_settings.target_molecule}
 couple-lambda0           = vdw-q
 couple-lambda1           = none
 couple-intramol          = no
@@ -268,8 +268,8 @@ step_3_npt = """; VARIOUS PREPROCESSING OPTIONS
 integrator               = sd
 ; Start time and timestep in ps
 tinit                    = 0
-dt                       = {step_size}
-nsteps                   = {num_steps} 
+dt                       = {mdp_settings.step_size}
+nsteps                   = {mdp_settings.num_steps} 
 ; mode for center of mass motion removal
 comm-mode                = Linear
 ; number of steps for center of mass motion removal
@@ -374,11 +374,11 @@ morse                    = no
 
 ; FREE ENERGY CONTROL                                                                  
 free-energy              = yes                                                                  
-init_lambda_state        = {lambda_state}                                                              
-fep_lambdas              = {fep_lambdas}
-vdw_lambdas              = {vdw_lambdas}
-coul-lambdas             = {coul_lambdas}
-couple-moltype           = {target_molecule}
+init_lambda_state        = {mdp_settings.lambda_state}                                                              
+fep_lambdas              = {mdp_settings.fep_lambdas}
+vdw_lambdas              = {mdp_settings.vdw_lambdas}
+coul-lambdas             = {mdp_settings.coulomb_lambdas}
+couple-moltype           = {mdp_settings.target_molecule}
 couple-lambda0           = vdw-q                                                                
 couple-lambda1           = none                                                                 
 couple-intramol          = no                                                                   
@@ -398,8 +398,8 @@ step_4_npt2 = """; VARIOUS PREPROCESSING OPTIONS
 integrator               = sd
 ; Start time and timestep in ps
 tinit                    = 0
-dt                       = {step_size}
-nsteps                   = {num_steps} 
+dt                       = {mdp_settings.step_size}
+nsteps                   = {mdp_settings.num_steps} 
 ; mode for center of mass motion removal
 comm-mode                = Linear
 ; number of steps for center of mass motion removal
@@ -504,11 +504,11 @@ morse                    = no
 
 ; FREE ENERGY CONTROL                                                                      
 free-energy              = yes                                                                  
-init_lambda_state        = {lambda_state}                                                               
-fep_lambdas              = {fep_lambdas}
-vdw_lambdas              = {vdw_lambdas}
-coul-lambdas             = {coul_lambdas}
-couple-moltype           = {target_molecule}
+init_lambda_state        = {mdp_settings.lambda_state}                                                               
+fep_lambdas              = {mdp_settings.fep_lambdas}
+vdw_lambdas              = {mdp_settings.vdw_lambdas}
+coul-lambdas             = {mdp_settings.coulomb_lambdas}
+couple-moltype           = {mdp_settings.target_molecule}
 couple-lambda0           = vdw-q                                                                
 couple-lambda1           = none                                                                 
 couple-intramol          = no                                                                   
@@ -528,8 +528,8 @@ step_prod = """; VARIOUS PREPROCESSING OPTIONS
 integrator               = sd
 ; Start time and timestep in ps
 tinit                    = 0
-dt                       = {step_size}
-nsteps                   = {num_steps}
+dt                       = {mdp_settings.step_size}
+nsteps                   = {mdp_settings.num_steps}
 ; mode for center of mass motion removal
 comm-mode                = Linear
 ; number of steps for center of mass motion removal
@@ -632,11 +632,11 @@ morse                    = no
 
 ; FREE ENERGY CONTROL                                                                              
 free-energy              = yes                                                                  
-init_lambda_state        = {lambda_state}                                                                  
-fep_lambdas              = {fep_lambdas}
-vdw_lambdas              = {vdw_lambdas}
-coul-lambdas             = {coul_lambdas}
-couple-moltype           = {target_molecule} 
+init_lambda_state        = {mdp_settings.lambda_state}                                                                  
+fep_lambdas              = {mdp_settings.fep_lambdas}
+vdw_lambdas              = {mdp_settings.vdw_lambdas}
+coul-lambdas             = {mdp_settings.coulomb_lambdas}
+couple-moltype           = {mdp_settings.target_molecule} 
 couple-lambda0           = vdw-q                                                                
 couple-lambda1           = none                                                                 
 couple-intramol          = no                                                                   
