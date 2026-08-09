@@ -39,3 +39,11 @@ def test_balance_lambdas():
     resulting_lambdas_two = [0, 0, 0, 0, 0, 0.33, 0.66, 1]  # len = 8
     assert resulting_lambdas_one == initial_lambdas_one.lambda_steps
     assert resulting_lambdas_two == initial_lambdas_two.lambda_steps
+
+def test_lambda_strings():
+    "tests that lambda_step_objects get formatted correctly as strings"
+    a = lambda_step_object.linear_lambdas(3)
+    b = lambda_step_object.linear_lambdas(5)
+    assert f"{a}" == "0.000 0.500 1.000"
+    assert f"{b}" == "0.000 0.250 0.500 0.750 1.000"
+
