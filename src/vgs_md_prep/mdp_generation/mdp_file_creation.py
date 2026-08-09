@@ -1,13 +1,7 @@
-from ..templates.thermal_integration_mdp import (
-    step_1_min_mdp,
-    step_2_nvt_mdp,
-    step_3_npt,
-    step_4_npt2,
-    step_prod,
-)
 from .lambda_generation import lambda_step_object
 from pathlib import Path
 import os
+
 class mdp_file_settings:
     def __init__(
         self,
