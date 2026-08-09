@@ -2,6 +2,7 @@ from .lambda_generation import lambda_step_object
 from pathlib import Path
 import os
 
+
 class mdp_file_settings:
     def __init__(
         self,
@@ -10,7 +11,7 @@ class mdp_file_settings:
         vdw_lambdas: lambda_step_object | None = None,
         coulomb_lambdas: lambda_step_object | None = None,
         lambda_state: int = 1,
-        target_molecule: str | None= None,
+        target_molecule: str | None = None,
         step_size: float = 0.002,
     ):
         self.num_steps = num_steps
