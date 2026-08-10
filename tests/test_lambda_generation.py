@@ -34,7 +34,7 @@ def test_balance_lambdas():
     "Tests that lambdas get balanced correctly"
     initial_lambdas_one = lambda_step_object([0, 0.25, 0.5, 0.75, 1])  # len == 5
     initial_lambdas_two = lambda_step_object([0, 0.33, 0.66, 1])  # len == 4
-    initial_lambdas_one.balence(initial_lambdas_two)
+    initial_lambdas_one.balance(initial_lambdas_two)
     resulting_lambdas_one = [0, 0.25, 0.5, 0.75, 1, 1, 1, 1]  # len = 8
     resulting_lambdas_two = [0, 0, 0, 0, 0, 0.33, 0.66, 1]  # len = 8
     assert resulting_lambdas_one == initial_lambdas_one.lambda_steps

@@ -31,7 +31,7 @@ class lambda_step_object:
         self.lambda_steps = new_lambdas
         return self.lambda_steps
 
-    def balence(self, second_lambdas: "lambda_step_object"):
+    def balance(self, second_lambdas: "lambda_step_object"):
         new_lengths = len(second_lambdas) + len(self) - 1
         self.extend_right(new_lengths - len(self))
         second_lambdas.extend_left(new_lengths - len(second_lambdas))
